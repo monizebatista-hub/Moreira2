@@ -1,0 +1,79 @@
+-- LocalScript para Roblox: Pegar Key com visual bonito
+
+local player = game.Players.LocalPlayer
+local gui = Instance.new("ScreenGui")
+gui.Name = "PegarKeyGui"
+gui.Parent = player:WaitForChild("PlayerGui")
+
+-- Frame principal
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 320, 0, 160)
+mainFrame.Position = UDim2.new(0.5, -160, 0.5, -80)
+mainFrame.BackgroundColor3 = Color3.fromRGB(45, 45, 60)
+mainFrame.BorderSizePixel = 0
+mainFrame.AnchorPoint = Vector2.new(0.5,0.5)
+mainFrame.Parent = gui
+mainFrame.BackgroundTransparency = 0.1
+
+-- Sombra
+local shadow = Instance.new("ImageLabel")
+shadow.Size = UDim2.new(1, 40, 1, 40)
+shadow.Position = UDim2.new(0.5, -20, 0.5, -20)
+shadow.BackgroundTransparency = 1
+shadow.Image = "rbxassetid://1316045217"
+shadow.ImageTransparency = 0.6
+shadow.Parent = mainFrame
+shadow.ZIndex = 0
+
+-- Título
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 40)
+title.Position = UDim2.new(0,0,0,0)
+title.BackgroundTransparency = 1
+title.Text = "Auto Moreira - Key System"
+title.Font = Enum.Font.GothamBold
+title.TextColor3 = Color3.fromRGB(0,255,127)
+title.TextSize = 22
+title.Parent = mainFrame
+title.ZIndex = 2
+
+-- Botão pegar key
+local keyBtn = Instance.new("TextButton")
+keyBtn.Size = UDim2.new(0, 200, 0, 46)
+keyBtn.Position = UDim2.new(0.5, -100, 0.5, -23)
+keyBtn.BackgroundColor3 = Color3.fromRGB(0,170,255)
+keyBtn.Text = "Pegar Key"
+keyBtn.Font = Enum.Font.GothamBold
+keyBtn.TextColor3 = Color3.fromRGB(255,255,255)
+keyBtn.TextSize = 20
+keyBtn.BorderSizePixel = 0
+keyBtn.Parent = mainFrame
+keyBtn.ZIndex = 2
+keyBtn.AutoButtonColor = true
+
+-- Mensagem de instrução
+local infoMsg = Instance.new("TextLabel")
+infoMsg.Size = UDim2.new(1, 0, 0, 36)
+infoMsg.Position = UDim2.new(0,0,1,-46)
+infoMsg.BackgroundTransparency = 1
+infoMsg.Text = ""
+infoMsg.Font = Enum.Font.Gotham
+infoMsg.TextColor3 = Color3.fromRGB(255,255,255)
+infoMsg.TextSize = 16
+infoMsg.Parent = mainFrame
+infoMsg.ZIndex = 2
+
+keyBtn.MouseButton1Click:Connect(function()
+    -- Copia o link para área de transferência (Roblox só permite copiar texto, não abrir links)
+    if setclipboard then
+        setclipboard("https://sl1nk.com/vEYwu")
+    end
+    keyBtn.Visible = false
+    infoMsg.Text = "Cole no Google"
+    infoMsg.TextColor3 = Color3.fromRGB(255, 255, 0)
+    -- Efeito de carregamento bonito
+    mainFrame.BackgroundColor3 = Color3.fromRGB(60, 60, 90)
+    title.Text = "Key copiada!"
+    wait(2.5)
+    gui:Destroy()
+end)
